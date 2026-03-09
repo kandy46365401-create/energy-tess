@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赫兹疗愈 · 生命能量频率测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 800px;
+            width: 90%;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        .content {
+            padding: 30px;
+            max-height: 70vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #667eea #f0f4ff;
+        }
+        .content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .content::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 3px;
+        }
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .question h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 17px;
+            line-height: 1.5;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option {
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-size: 15px;
+        }
+        .option:hover {
+            background: #e9ecef;
+            border-color: #667eea30;
+        }
+        .option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        .btn-wrap {
+            padding: 20px 30px;
+            background: #fafbff;
+            text-align: center;
+        }
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .result {
+            display: none;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .result h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 26px;
+        }
+        .result .hz-value {
+            font-size: 48px;
+            font-weight: bold;
+            color: #764ba2;
+            margin: 20px 0;
+        }
+        .result .level {
+            font-size: 24px;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f0f4ff;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        .result .description {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-size: 16px;
+            text-align: left;
+        }
+        .healing-dimensions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        .dimension-item {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .dimension-item h4 {
+            color: #667eea;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        .dimension-item p {
+            color: #555;
+            font-size: 14px;
+        }
+        .healing-tips {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        .healing-tips h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .healing-tips ul {
+            list-style-type: none;
+            color: #555;
+        }
+        .healing-tips li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 15px;
+        }
+        .healing-tips li::before {
+            content: "🌿";
+            position: absolute;
+            left: 0;
+        }
+        /* 适配手机 */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 22px;
+            }
+            .healing-dimensions {
+                grid-template-columns: 1fr;
+            }
+            .result .hz-value {
+                font-size: 36px;
+            }
+            .content {
+                max-height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>赫兹疗愈 · 生命能量频率测试</h1>
+            <p>基于大卫·霍金斯能量层级 | 40道心灵拷问 · 解锁你的内在疗愈力</p>
+        </div>
+
+        <!-- 测试题目区域 -->
+        <div class="content" id="testContent">
+            <!-- 第1题 -->
+            <div class="question" data-question="1">
+                <h3>1. 当你感到焦虑时，你更倾向于？</h3>
+                <div class="options">
+                    <div class="option" data-score="20">陷入自我否定，难以自拔</div>
+                    <div class="option" data-score="100">试图逃避，不去想它</div>
+                    <div class="option" data-score="200">接受情绪，深呼吸并冷静分析</div>
+                    <div class="option" data-score="350">将焦虑转化为行动的动力</div>
+                </div>
+            </div>
+            <!-- 第2题 -->
+            <div class="question" data-question="2">
+                <h3>2. 对于他人的批评，你的反应是？</h3>
+                <div class="options">
+                    <div class="option" data-score="30">感到愤怒并反击</div>
+                    <div class="option" data-score="150">默默忍受，内心委屈</div>
+                    <div class="option" data-score="250">客观看待，有则改之无则加勉</div>
+                    <div class="option" data-score="400">感谢对方的反馈，视为成长机会</div>
+                </div>
+            </div>
+            <!-- 第3题 -->
+            <div class="question" data-question="3">
+                <h3>3. 面对生活中的挫折，你会？</h3>
+                <div class="options">
+                    <div class="option" data-score="10">觉得自己一无是处，放弃尝试</div>
+                    <div class="option" data-score="120">抱怨命运不公，责怪他人</div>
+                    <div class="option" data-score="220">总结经验，调整方向再尝试</div>
+                    <div class="option" data-score="380">视挫折为成长的必经之路</div>
+                </div>
+            </div>
+            <!-- 第4题 -->
+            <div class="question" data-question="4">
+                <h3>4. 当你独处时，内心的状态是？</h3>
+                <div class="options">
+                    <div class="option" data-score="50">感到孤独和恐惧，总想找人陪伴</div>
+                    <div class="option" data-score="180">无聊空虚，需要刷手机打发时间</div>
+                    <div class="option" data-score="280">平静放松，享受独处的时光</div>
+                    <div class="option" data-score="450">充实满足，能与自己的内心对话</div>
+                </div>
+            </div>
+            <!-- 第5题 -->
+            <div class="question" data-question="5">
+                <h3>5. 对于未来，你的心态是？</h3>
+                <div class="options">
+                    <div class="option" data-score="40">充满恐惧，觉得前路迷茫</div>
+                    <div class="option" data-score="140">焦虑不安，总想控制一切</div>
+                    <div class="option" data-score="240">顺其自然，相信当下的选择</div>
+                    <div class="option" data-score="420">满怀期待，主动创造想要的未来</div>
+                </div>
+            </div>
+            <!-- 第6题 -->
+            <div class="question" data-question="6">
+                <h3>6. 看到他人成功时，你会？</h3>
+                <div class="options">
+                    <div class="option" data-score="15">心生嫉妒，觉得不公平</div>
+                    <div class="option" data-score="110">自卑，觉得自己不如别人</div>
+                    <div class="option" data-score="210">欣赏对方，为其感到开心</div>
+                    <div class="option" data-score="390">从中学习，激励自己成长</div>
+                </div>
+            </div>
+            <!-- 第7题 -->
+            <div class="question" data-question="7">
+                <h3>7. 处理人际关系冲突时，你会？</h3>
+                <div class="options">
+                    <div class="option" data-score="25">冷战到底，绝不妥协</div>
+                    <div class="option" data-score="130">勉强妥协，内心怨恨</div>
+                    <div class="option" data-score="230">坦诚沟通，寻求共赢</div>
+                    <div class="option" data-score="410">理解对方，放下执念</div>
+                </div>
+            </div>
+            <!-- 第8题 -->
+            <div class="question" data-question="8">
+                <h3>8. 对于自己的情绪，你能做到？</h3>
+                <div class="options">
+                    <div class="option" data-score="35">被情绪控制，做出冲动行为</div>
+                    <div class="option" data-score="160">压抑情绪，假装没事</div>
+                    <div class="option" data-score="260">觉察情绪，合理表达</div>
+                    <div class="option" data-score="430">接纳情绪，不评判不抗拒</div>
+                </div>
+            </div>
+            <!-- 第9题 -->
+            <div class="question" data-question="9">
+                <h3>9. 完成一件事的动力主要来自？</h3>
+                <div class="options">
+                    <div class="option" data-score="18">害怕被指责，被动完成</div>
+                    <div class="option" data-score="170">追求他人认可，证明自己</div>
+                    <div class="option" data-score="270">对事情本身的热爱</div>
+                    <div class="option" data-score="440">实现自我价值的内在驱动</div>
+                </div>
+            </div>
+            <!-- 第10题 -->
+            <div class="question" data-question="10">
+                <h3>10. 面对自己的缺点，你会？</h3>
+                <div class="options">
+                    <div class="option" data-score="28">逃避否认，不愿面对</div>
+                    <div class="option" data-score="190">自责羞愧，过度苛责</div>
+                    <div class="option" data-score="290">接纳并尝试慢慢改进</div>
+                    <div class="option" data-score="460">视为独特性，与自己和解</div>
+                </div>
+            </div>
+            <!-- 第11题 -->
+            <div class="question" data-question="11">
+                <h3>11. 当你帮助他人后，内心感受是？</h3>
+                <div class="options">
+                    <div class="option" data-score="45">期待回报，若没有则不满</div>
+                    <div class="option" data-score="155">觉得是负担，勉强为之</div>
+                    <div class="option" data-score="255">内心满足，不求回报</div>
+                    <div class="option" data-score="470">感受到连接与爱的流动</div>
+                </div>
+            </div>
+            <!-- 第12题 -->
+            <div class="question" data-question="12">
+                <h3>12. 对于过去的遗憾，你的态度是？</h3>
+                <div class="options">
+                    <div class="option" data-score="38">反复纠结，无法释怀</div>
+                    <div class="option" data-score="145">麻木逃避，假装忘记</div>
+                    <div class="option" data-score="245">接纳遗憾，从中学习</div>
+                    <div class="option" data-score="480">感恩经历，活在当下</div>
+                </div>
+            </div>
+            <!-- 第13题 -->
+            <div class="question" data-question="13">
+                <h3>13. 你对“幸福”的理解是？</h3>
+                <div class="options">
+                    <div class="option" data-score="22">拥有更多物质财富</div>
+                    <div class="option" data-score="125">得到所有人的认可</div>
+                    <div class="option" data-score="225">内心的平静与满足</div>
+                    <div class="option" data-score="490">体验生命的美好与连接</div>
+                </div>
+            </div>
+            <!-- 第14题 -->
+            <div class="question" data-question="14">
+                <h3>14. 当你感到疲惫时，会如何恢复？</h3>
+                <div class="options">
+                    <div class="option" data-score="12">通过刷短视频、熬夜麻痹自己</div>
+                    <div class="option" data-score="185">暴饮暴食、购物发泄</div>
+                    <div class="option" data-score="285">休息、运动、亲近自然</div>
+                    <div class="option" data-score="500">冥想、静心，与内在连接</div>
+                </div>
+            </div>
+            <!-- 第15题 -->
+            <div class="question" data-question="15">
+                <h3>15. 你对“失败”的定义是？</h3>
+                <div class="options">
+                    <div class="option" data-score="10">证明自己无能的证据</div>
+                    <div class="option" data-score="115">人生的重大打击</div>
+                    <div class="option" data-score="215">成长的反馈与机会</div>
+                    <div class="option" data-score="510">无成败之分，只是体验的不同</div>
+                </div>
+            </div>
+            <!-- 第16题 -->
+            <div class="question" data-question="16">
+                <h3>16. 与他人相处时，你更在意？</h3>
+                <div class="options">
+                    <div class="option" data-score="32">自己是否被重视</div>
+                    <div class="option" data-score="165">对方是否符合自己的期待</div>
+                    <div class="option" data-score="265">彼此是否真诚、尊重</div>
+                    <div class="option" data-score="520">能否彼此滋养、共同成长</div>
+                </div>
+            </div>
+            <!-- 第17题 -->
+            <div class="question" data-question="17">
+                <h3>17. 你如何看待生活中的不确定性？</h3>
+                <div class="options">
+                    <div class="option" data-score="42">极度恐惧，总想掌控一切</div>
+                    <div class="option" data-score="175">焦虑不安，试图预测所有可能</div>
+                    <div class="option" data-score="275">接受不确定，灵活应对</div>
+                    <div class="option" data-score="530">拥抱变化，视其为成长的契机</div>
+                </div>
+            </div>
+            <!-- 第18题 -->
+            <div class="question" data-question="18">
+                <h3>18. 你对自己的评价方式是？</h3>
+                <div class="options">
+                    <div class="option" data-score="25">完全依赖他人的看法</div>
+                    <div class="option" data-score="195">只看缺点，忽略优点</div>
+                    <div class="option" data-score="295">客观看待，全面接纳</div>
+                    <div class="option" data-score="540">无评判，只是如实看见自己</div>
+                </div>
+            </div>
+            <!-- 第19题 -->
+            <div class="question" data-question="19">
+                <h3>19. 当你看到不公的事情时，会？</h3>
+                <div class="options">
+                    <div class="option" data-score="35">麻木冷漠，事不关己</div>
+                    <div class="option" data-score="135">愤怒抱怨，但无行动</div>
+                    <div class="option" data-score="235">在能力范围内伸出援手</div>
+                    <div class="option" data-score="550">以平和的方式传递善意与正义</div>
+                </div>
+            </div>
+            <!-- 第20题 -->
+            <div class="question" data-question="20">
+                <h3>20. 你如何处理自己的欲望？</h3>
+                <div class="options">
+                    <div class="option" data-score="18">放纵欲望，无法自控</div>
+                    <div class="option" data-score="145">压抑欲望，自我苛责</div>
+                    <div class="option" data-score="245">觉察欲望，合理满足</div>
+                    <div class="option" data-score="560">不执着于欲望，也不抗拒</div>
+                </div>
+            </div>
+            <!-- 第21题 -->
+            <div class="question" data-question="21">
+                <h3>21. 你对“时间”的感受是？</h3>
+                <div class="options">
+                    <div class="option" data-score="28">总觉得时间不够，焦虑追赶</div>
+                    <div class="option" data-score="155">虚度时光，事后后悔</div>
+                    <div class="option" data-score="255">珍惜当下，专注每一刻</div>
+                    <div class="option" data-score="570">与时间和解，不慌不忙</div>
+                </div>
+            </div>
+            <!-- 第22题 -->
+            <div class="question" data-question="22">
+                <h3>22. 当你被误解时，会？</h3>
+                <div class="options">
+                    <div class="option" data-score="48">愤怒委屈，急于辩解</div>
+                    <div class="option" data-score="165">沉默自闭，不再沟通</div>
+                    <div class="option" data-score="265">平静解释，不苛求理解</div>
+                    <div class="option" data-score="580">接纳误解，相信时间会证明</div>
+                </div>
+            </div>
+            <!-- 第23题 -->
+            <div class="question" data-question="23">
+                <h3>23. 你对“完美”的追求是？</h3>
+                <div class="options">
+                    <div class="option" data-score="32">极致追求，稍有瑕疵就崩溃</div>
+                    <div class="option" data-score="175">放弃追求，破罐破摔</div>
+                    <div class="option" data-score="275">接纳不完美，追求进步</div>
+                    <div class="option" data-score="590">理解完美本就是不完美的一部分</div>
+                </div>
+            </div>
+            <!-- 第24题 -->
+            <div class="question" data-question="24">
+                <h3>24. 你如何面对他人的负面情绪？</h3>
+                <div class="options">
+                    <div class="option" data-score="12">逃避远离，怕被影响</div>
+                    <div class="option" data-score="185">烦躁不耐，试图制止</div>
+                    <div class="option" data-score="285">耐心倾听，给予陪伴</div>
+                    <div class="option" data-score="600">共情理解，不卷入也不冷漠</div>
+                </div>
+            </div>
+            <!-- 第25题 -->
+            <div class="question" data-question="25">
+                <h3>25. 你对“自我成长”的态度是？</h3>
+                <div class="options">
+                    <div class="option" data-score="22">觉得成长太累，不愿改变</div>
+                    <div class="option" data-score="195">急于求成，频繁放弃</div>
+                    <div class="option" data-score="295">循序渐进，持续学习</div>
+                    <div class="option" data-score="610">成长是自然发生的，只需觉察</div>
+                </div>
+            </div>
+            <!-- 第26题 -->
+            <div class="question" data-question="26">
+                <h3>26. 你如何看待金钱与价值的关系？</h3>
+                <div class="options">
+                    <div class="option" data-score="42">金钱等于价值，越多越有价值</div>
+                    <div class="option" data-score="135">金钱是罪恶的，排斥赚钱</div>
+                    <div class="option" data-score="235">金钱是工具，够用即可</div>
+                    <div class="option" data-score="620">价值源于内在，金钱只是附属</div>
+                </div>
+            </div>
+            <!-- 第27题 -->
+            <div class="question" data-question="27">
+                <h3>27. 当你完成一件事时，会？</h3>
+                <div class="options">
+                    <div class="option" data-score="18">立刻找下一个目标，不敢停歇</div>
+                    <div class="option" data-score="145">寻求他人赞美，否则无成就感</div>
+                    <div class="option" data-score="245">享受完成的喜悦，感恩过程</div>
+                    <div class="option" data-score="630">平静看待，知道这只是生命的体验</div>
+                </div>
+            </div>
+            <!-- 第28题 -->
+            <div class="question" data-question="28">
+                <h3>28. 你对“孤独”的理解是？</h3>
+                <div class="options">
+                    <div class="option" data-score="28">可怕的惩罚，必须逃避</div>
+                    <div class="option" data-score="155">暂时的状态，需要填补</div>
+                    <div class="option" data-score="255">成长的契机，与自己相处</div>
+                    <div class="option" data-score="640">生命的本质，享受独处的智慧</div>
+                </div>
+            </div>
+            <!-- 第29题 -->
+            <div class="question" data-question="29">
+                <h3>29. 你如何处理过去的伤害？</h3>
+                <div class="options">
+                    <div class="option" data-score="48">记恨报复，无法放下</div>
+                    <div class="option" data-score="165">麻木遗忘，假装没发生</div>
+                    <div class="option" data-score="265">疗愈伤痛，选择原谅</div>
+                    <div class="option" data-score="650">感谢伤害，让自己更强大</div>
+                </div>
+            </div>
+            <!-- 第30题 -->
+            <div class="question" data-question="30">
+                <h3>30. 你对“爱”的理解是？</h3>
+                <div class="options">
+                    <div class="option" data-score="32">占有和控制</div>
+                    <div class="option" data-score="175">交换和索取</div>
+                    <div class="option" data-score="275">付出和陪伴</div>
+                    <div class="option" data-score="660">无条件的接纳与允许</div>
+                </div>
+            </div>
+            <!-- 第31题 -->
+            <div class="question" data-question="31">
+                <h3>31. 当你感到迷茫时，会？</h3>
+                <div class="options">
+                    <div class="option" data-score="12">随波逐流，听天由命</div>
+                    <div class="option" data-score="185">慌乱求问，依赖他人答案</div>
+                    <div class="option" data-score="285">向内探索，倾听内心的声音</div>
+                    <div class="option" data-score="670">安于迷茫，知道答案会自然浮现</div>
+                </div>
+            </div>
+            <!-- 第32题 -->
+            <div class="question" data-question="32">
+                <h3>32. 你如何看待“死亡”？</h3>
+                <div class="options">
+                    <div class="option" data-score="22">极度恐惧，不敢提及</div>
+                    <div class="option" data-score="195">逃避思考，假装它不存在</div>
+                    <div class="option" data-score="295">接受是生命的一部分</div>
+                    <div class="option" data-score="680">视其为生命的另一种形式</div>
+                </div>
+            </div>
+            <!-- 第33题 -->
+            <div class="question" data-question="33">
+                <h3>33. 你对“成功”的定义是？</h3>
+                <div class="options">
+                    <div class="option" data-score="42">拥有权力和地位</div>
+                    <div class="option" data-score="135">超越所有人</div>
+                    <div class="option" data-score="235">成为更好的自己</div>
+                    <div class="option" data-score="690">体验生命的完整与丰盛</div>
+                </div>
+            </div>
+            <!-- 第34题 -->
+            <div class="question" data-question="34">
+                <h3>34. 当你享受美好事物时，会？</h3>
+                <div class="options">
+                    <div class="option" data-score="18">担心失去，无法全然享受</div>
+                    <div class="option" data-score="145">贪心想要更多，不满足</div>
+                    <div class="option" data-score="245">全然投入，珍惜当下</div>
+                    <div class="option" data-score="700">感恩拥有，不执着于占有</div>
+                </div>
+            </div>
+            <!-- 第35题 -->
+            <div class="question" data-question="35">
+                <h3>35. 你如何处理自己的偏见？</h3>
+                <div class="options">
+                    <div class="option" data-score="28">固执己见，拒绝反思</div>
+                    <div class="option" data-score="155">知道有偏见，但不愿改变</div>
+                    <div class="option" data-score="255">觉察偏见，尝试理解不同视角</div>
+                    <div class="option" data-score="750">无偏见，看见每个事物的本质</div>
+                </div>
+            </div>
+            <!-- 第36题 -->
+            <div class="question" data-question="36">
+                <h3>36. 你对“自由”的理解是？</h3>
+                <div class="options">
+                    <div class="option" data-score="48">想做什么就做什么</div>
+                    <div class="option" data-score="165">摆脱所有责任和束缚</div>
+                    <div class="option" data-score="265">在规则内做自己想做的事</div>
+                    <div class="option" data-score="800">内心的无拘无束，与外在无关</div>
+                </div>
+            </div>
+            <!-- 第37题 -->
+            <div class="question" data-question="37">
+                <h3>37. 当你面对自然时，内心感受是？</h3>
+                <div class="options">
+                    <div class="option" data-score="32">麻木无感，只顾自己的事</div>
+                    <div class="option" data-score="175">觉得美好，但只是欣赏表面</div>
+                    <div class="option" data-score="275">感受到连接，内心平静</div>
+                    <div class="option" data-score="850">融入自然，体验合一的喜悦</div>
+                </div>
+            </div>
+            <!-- 第38题 -->
+            <div class="question" data-question="38">
+                <h3>38. 你对“智慧”的理解是？</h3>
+                <div class="options">
+                    <div class="option" data-score="12">知道很多知识和道理</div>
+                    <div class="option" data-score="185">能解决所有问题</div>
+                    <div class="option" data-score="285">懂得接纳和放下</div>
+                    <div class="option" data-score="900">活在当下，顺其自然</div>
+                </div>
+            </div>
+            <!-- 第39题 -->
+            <div class="question" data-question="39">
+                <h3>39. 你如何看待“犯错”？</h3>
+                <div class="options">
+                    <div class="option" data-score="22">羞耻的，绝不能犯错</div>
+                    <div class="option" data-score="195">自责的，难以原谅自己</div>
+                    <div class="option" data-score="295">正常的，从中学习就好</div>
+                    <div class="option" data-score="950">无对错，只是不同的选择</div>
+                </div>
+            </div>
+            <!-- 第40题 -->
+            <div class="question" data-question="40">
+                <h3>40. 你对“生命”的整体感受是？</h3>
+                <div class="options">
+                    <div class="option" data-score="42">痛苦的，充满挣扎</div>
+                    <div class="option" data-score="135">平淡的，没什么意义</div>
+                    <div class="option" data-score="235">有苦有乐，值得体验</div>
+                    <div class="option" data-score="1000">美好的，充满无限可能</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 提交按钮区域 -->
+        <div class="btn-wrap">
+            <button class="btn" id="submitBtn">生成我的专属能量疗愈报告</button>
+        </div>
+
+        <!-- 测试结果区域 -->
+        <div class="result" id="resultContent">
+            <h2>你的生命能量疗愈报告</h2>
+            <div class="hz-value" id="hzValue">0 Hz</div>
+            <div class="level" id="energyLevel">能量层级</div>
+            <div class="description" id="description">
+                这是你的能量状态深度解读...
+            </div>
+
+            <!-- 治愈维度分析 -->
+            <div class="healing-dimensions" id="healingDimensions">
+                <div class="dimension-item">
+                    <h4>内在疗愈力</h4>
+                    <p id="healingPower">待评估</p>
+                </div>
+                <div class="dimension-item">
+                    <h4>情绪滋养度</h4>
+                    <p id="emotionNurture">待评估</p>
+                </div>
+                <div class="dimension-item">
+                    <h4>心灵安定指数</h4>
+                    <p id="mindCalm">待评估</p>
+                </div>
+                <div class="dimension-item">
+                    <h4>能量修复速度</h4>
+                    <p id="energyRecover">待评估</p>
+                </div>
+            </div>
+
+            <!-- 疗愈建议 -->
+            <div class="healing-tips">
+                <h4>🌿 专属疗愈小建议</h4>
+                <ul id="healingTips">
+                    <li>每天花10分钟进行正念呼吸</li>
+                    <li>多接触自然，晒晒太阳</li>
+                    <li>记录感恩日记，关注生活中的美好</li>
+                </ul>
+            </div>
+
+            <!-- 重新测试按钮 -->
+            <button class="btn" id="restartBtn">重新测试</button>
+        </div>
+    </div>
+
+    <script>
+        let totalScore = 0;
+        const questions = document.querySelectorAll('.question');
+        const testContent = document.getElementById('testContent');
+        const resultContent = document.getElementById('resultContent');
+        const submitBtn = document.getElementById('submitBtn');
+        const restartBtn = document.getElementById('restartBtn');
+
+        // 选项点击事件 - 选中样式+取消其他选项
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const question = this.closest('.question');
+                question.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // 提交测试 - 计算总分+验证答题完整性
+        submitBtn.addEventListener('click', function() {
+            totalScore = 0;
+            let answeredCount = 0;
+            
+            questions.forEach(question => {
+                const selectedOption = question.querySelector('.option.selected');
+                if (selectedOption) {
+                    totalScore += parseInt(selectedOption.dataset.score);
+                    answeredCount++;
+                }
+            });
+
+            // 验证是否答完所有题
+            if (answeredCount < questions.length) {
+                alert(`你还有 ${questions.length - answeredCount} 道题未完成，请答完所有题目后再提交！`);
+                return;
+            }
+
+            // 计算最终赫兹值（加权平均，贴合1-1000标度）
+            const avgScore = totalScore / questions.length;
+            const hzValue = Math.round(avgScore * (1000 / 400)); // 映射到1-1000Hz
+            displayResult(hzValue);
+        });
+
+        // 显示结果 - 按霍金斯层级划分+生成维度分析和疗愈建议
+        function displayResult(hzValue) {
+            testContent.style.display = 'none';
+            document.querySelector('.btn-wrap').style.display = 'none';
+            resultContent.style.display = 'block';
+
+            // 基础信息渲染
+            document.getElementById('hzValue').textContent = `${hzValue} Hz`;
+            
+            // 霍金斯能量层级判定+维度分析+疗愈建议
+            let level, description, healingPower, emotionNurture, mindCalm, energyRecover, tips;
+            // 1. 羞愧/内疚 (1-100Hz)
+            if (hzValue < 100) {
+                level = "羞愧/内疚 (1-100Hz)";
+                description = "你的能量状态处于霍金斯能量层级的底层，常被羞愧、内疚、恐惧等低能量情绪包裹，容易感到自我价值感缺失、无力面对生活。这不是你的问题，而是内在需要被看见和疗愈的信号——请停止自我否定，先从最微小的自我关怀开始。";
+                healingPower = "极低：难以自我疗愈，易陷入情绪内耗，需要外部引导和支持";
+                emotionNurture = "匮乏：无法滋养自己的情绪，易被负面情绪吞噬";
+                mindCalm = "极低：内心混乱，难以平静，易焦虑/抑郁";
+                energyRecover = "极慢：消耗远大于恢复，易感到身心俱疲";
+                tips = [
+                    "每天对自己说3句肯定的话（如：我值得被爱）",
+                    "寻求专业心理咨询师/疗愈师的帮助",
+                    "从最小的行动开始：喝一杯温水、走10分钟路",
+                    "远离消耗你的人和事，给自己创造安全的空间"
+                ];
+            } 
+            // 2. 恐惧/愤怒 (100-200Hz)
+            else if (hzValue < 200) {
+                level = "恐惧/愤怒 (100-200Hz)";
+                description = "你的能量状态处于霍金斯能量层级的负面区，常被恐惧、焦虑、愤怒、抱怨等情绪主导，容易对外界充满戒备，难以建立信任。你有改变的意愿，但容易被情绪控制——觉察是转化的第一步，无需对抗情绪，只需看见它。";
+                healingPower = "偏低：有初步的疗愈意愿，但易被情绪打断";
+                emotionNurture = "不足：能觉察情绪，但不知如何滋养";
+                mindCalm = "偏低：内心易波动，遇事易急躁/焦虑";
+                energyRecover = "较慢：恢复需要较长时间，易反复";
+                tips = [
+                    "练习情绪释放技巧（EFT），释放积压的愤怒/恐惧",
+                    "每天写情绪日记，记录情绪触发点",
+                    "尝试瑜伽/快走，释放身体的紧绷感",
+                    "睡前5分钟深呼吸，让身心回归平静"
+                ];
+            } 
+            // 3. 勇气 (200-250Hz)
+            else if (hzValue < 250) {
+                level = "勇气 (200-250Hz)";
+                description = "恭喜你！你的能量状态突破了霍金斯负面能量区，进入了「勇气」层级——这是走向高能量的关键转折点。你开始拥有面对困难的勇气，愿意为自己的选择负责，也能看见生活中的积极面。此时的核心是：持续积累小成功，强化内在力量。";
+                healingPower = "中等：能自主进行基础疗愈，缓解情绪困扰";
+                emotionNurture = "基础：能接纳基本情绪，开始自我关怀";
+                mindCalm = "中等：大部分时间平静，遇大事易波动";
+                energyRecover = "中等：休息后可恢复，偶有精力不足";
+                tips = [
+                    "设定「跳一跳够得到」的小目标，完成后及时肯定自己",
+                    "每天10分钟正念冥想，稳定情绪状态",
+                    "远离抱怨型社交，多和积极的人相处",
+                    "培养一个能让你沉浸的爱好（如画画、养花）"
+                ];
+            } 
+            // 4. 淡定/主动 (250-350Hz)
+            else if (hzValue < 350) {
+                level = "淡定/主动 (250-350Hz)";
+                description = "你的能量状态处于霍金斯正面能量区的「淡定/主动」层级，内心相对平和稳定，能从容应对生活中的起伏，也能主动创造想要的生活。你不再被情绪牵着走，而是能成为情绪的观察者——此时的核心是：保持觉察，不执着于结果。";
+                healingPower = "良好：能自主疗愈大部分情绪，快速调整状态";
+                emotionNurture = "良好：能滋养自己的情绪，也能安抚他人";
+                mindCalm = "良好：多数时候内心平静，有较强的情绪调节能力";
+                energyRecover = "较快：能快速恢复精力，不易陷入内耗";
+                tips = [
+                    "练习「非评判性观察」，不执着于好坏对错",
+                    "每周留2小时「无目的时间」，纯粹放松",
+                    "尝试自然疗愈：去公园/郊外，赤脚踩草地",
+                    "学习感恩练习，每天记录3件值得感恩的事"
+                ];
+            } 
+            // 5. 宽容/爱 (350-500Hz)
+            else if (hzValue < 500) {
+                level = "宽容/爱 (350-500Hz)";
+                description = "你的能量状态处于霍金斯高能量区的「宽容/爱」层级，内心充满包容与善意，能理解他人的不完美，也能全然接纳自己。你不再追求外界的认可，而是从内在获得满足感，能在关系中给予爱而不期待回报——这是非常珍贵的高能量状态。";
+                healingPower = "优秀：能深度疗愈自己，也能温和支持他人";
+                emotionNurture = "优秀：能滋养自己和他人的情绪，传递温暖";
+                mindCalm = "优秀：内心稳定平和，极少有剧烈情绪波动";
+                energyRecover = "优秀：能量自然流动，消耗后快速恢复";
+                tips = [
+                    "练习「无条件接纳」，包括自己和他人的不完美",
+                    "尝试公益/助人小事，体验爱的流动",
+                    "保持简单的生活方式，减少不必要的欲望",
+                    "通过冥想/静心，连接更高维度的自己"
+                ];
+            } 
+            // 6. 明智/平和 (500-800Hz)
+            else if (hzValue < 800) {
+                level = "明智/平和 (500-800Hz)";
+                description = "你的能量状态处于霍金斯高阶能量区的「明智/平和」层级，能从更高的视角看待生命，不再被琐事困扰，内心充满平静与智慧。你能清晰地看见事物的本质，也能顺应生命的流动——此时只需保持觉察，活在当下。";
+                healingPower = "卓越：能自然疗愈所有情绪，与自己和解";
+                emotionNurture = "卓越：情绪处于自然滋养状态，无需刻意维护";
+                mindCalm = "卓越：时刻保持内心平静，如如不动";
+                energyRecover = "卓越：能量自我循环，几乎无消耗";
+                tips = [
+                    "保持冥想/静心的习惯，连接内在智慧",
+                    "分享你的感悟，帮助更多人走向平和",
+                    "简化生活，专注于生命中真正重要的事",
+                    "与自然深度连接，体验合一的喜悦"
+                ];
+            } 
+            // 7. 开悟 (800-1000Hz)
+            else {
+                level = "开悟 (800-1000Hz)";
+                description = "你的能量状态达到了霍金斯能量层级的顶端——「开悟」状态，内心充满无限的爱、智慧与平静，能体验到生命的完整与丰盛。你不再有分别心，能全然接纳生命的一切，活在每一个当下，成为自己和他人的光。";
+                healingPower = "圆满：无需疗愈，本身就是疗愈的源泉";
+                emotionNurture = "圆满：情绪处于自然的喜悦与平和";
+                mindCalm = "圆满：内心如大海般平静，无波澜";
+                energyRecover = "圆满：能量源源不断，永恒流动";
+                tips = [
+                    "保持初心，活在当下，体验每一刻的美好",
+                    "用你的光和爱，温柔地照亮身边的人",
+                    "顺其自然，让生命按照本来的样子流动",
+                    "感恩生命中的每一个遇见与体验"
+                ];
+            }
+
+            // 渲染结果到页面
+            document.getElementById('energyLevel').textContent = level;
+            document.getElementById('description').textContent = description;
+            document.getElementById('healingPower').textContent = healingPower;
+            document.getElementById('emotionNurture').textContent = emotionNurture;
+            document.getElementById('mindCalm').textContent = mindCalm;
+            document.getElementById('energyRecover').textContent = energyRecover;
+            
+            // 渲染疗愈建议
+            const tipsList = document.getElementById('healingTips');
+            tipsList.innerHTML = '';
+            tips.forEach(tip => {
+                const li = document.createElement('li');
+                li.textContent = tip;
+                tipsList.appendChild(li);
+            });
+        }
+
+        // 重新测试 - 重置所有状态
+        restartBtn.addEventListener('click', function() {
+            resultContent.style.display = 'none';
+            testContent.style.display = 'block';
+            document.querySelector('.btn-wrap').style.display = 'block';
+            document.querySelectorAll('.option').forEach(option => option.classList.remove('selected'));
+            totalScore = 0;
+            // 滚动到页面顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
